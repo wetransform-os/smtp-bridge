@@ -1,0 +1,17 @@
+From: alice@example.org
+To: bob@example.com
+Subject: Inline in mixed
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="mix"
+
+--mix
+Content-Type: text/html; charset=utf-8
+
+<p><img src="cid:logo@example.org"></p>
+--mix
+Content-Type: image/png
+Content-ID: <logo@example.org>
+Content-Transfer-Encoding: base64
+
+UE5HREFUQQ==
+--mix--

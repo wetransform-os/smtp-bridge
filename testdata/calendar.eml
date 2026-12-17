@@ -1,0 +1,16 @@
+From: alice@example.org
+To: bob@example.com
+Subject: Invite
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="mix"
+
+--mix
+Content-Type: text/plain; charset=utf-8
+
+Please join.
+--mix
+Content-Type: text/calendar; charset=utf-8; method=REQUEST
+Content-Transfer-Encoding: base64
+
+QkVHSU46VkNBTEVOREFS
+--mix--

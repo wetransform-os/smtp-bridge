@@ -1,0 +1,8 @@
+From: alice@example.org
+To: bob@example.com
+Subject: UTF-8
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: base64
+
+R3LDvMOfZSBhdXMgS8O2bG4NCg==

@@ -1,0 +1,9 @@
+From: Alice <alice@example.org>
+To: bob@example.com
+Subject: Hello
+Date: Mon, 14 Dec 2026 10:00:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Hello world

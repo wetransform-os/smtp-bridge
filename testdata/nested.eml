@@ -1,0 +1,38 @@
+From: alice@example.org
+To: bob@example.com
+Subject: Nested
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="mix"
+
+--mix
+Content-Type: multipart/related; boundary="rel"
+
+--rel
+Content-Type: multipart/alternative; boundary="alt"
+
+--alt
+Content-Type: text/plain; charset=utf-8
+
+Nested text
+--alt
+Content-Type: text/html; charset=utf-8
+
+<p>Nested html <img src="cid:logo@example.org"></p>
+--alt--
+
+--rel
+Content-Type: image/png
+Content-ID: <logo@example.org>
+Content-Disposition: inline
+Content-Transfer-Encoding: base64
+
+UE5HREFUQQ==
+--rel--
+
+--mix
+Content-Type: application/octet-stream
+Content-Disposition: attachment; filename="note.txt"
+Content-Transfer-Encoding: base64
+
+aGVsbG8gYXR0YWNobWVudA==
+--mix--

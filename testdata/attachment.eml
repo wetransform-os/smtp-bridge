@@ -1,0 +1,17 @@
+From: alice@example.org
+To: bob@example.com
+Subject: With file
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="mix"
+
+--mix
+Content-Type: text/plain; charset=utf-8
+
+See attached.
+--mix
+Content-Type: application/octet-stream; name="note.txt"
+Content-Disposition: attachment; filename="note.txt"
+Content-Transfer-Encoding: base64
+
+aGVsbG8gYXR0YWNobWVudA==
+--mix--
