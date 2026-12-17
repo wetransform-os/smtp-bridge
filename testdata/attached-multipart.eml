@@ -1,0 +1,25 @@
+From: Alice <alice@example.org>
+To: bob@example.com
+Subject: Forwarded parts
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="outer"
+
+--outer
+Content-Type: text/plain; charset=utf-8
+
+Outer text
+--outer
+Content-Type: multipart/alternative; boundary="inner"
+Content-Disposition: attachment; filename="parts.eml"
+
+--inner
+Content-Type: text/plain; charset=utf-8
+
+Inner text
+--inner
+Content-Type: text/html; charset=utf-8
+
+<p>Inner html</p>
+--inner--
+
+--outer--

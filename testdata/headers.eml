@@ -1,0 +1,21 @@
+From: alice@example.org
+To: bob@example.com
+Cc: carol@example.com
+Bcc: dave@example.com
+Reply-To: reply@example.org
+Subject: Headers
+Date: Mon, 14 Dec 2026 10:00:00 +0000
+MIME-Version: 1.0
+Received: from mail.example.org by mx.example.com; Mon, 14 Dec 2026 10:00:01 +0000
+Return-Path: <alice@example.org>
+Content-Type: text/plain; charset=utf-8
+X-Priority: 1
+List-Unsubscribe: <https://example.org/unsubscribe>
+In-Reply-To: <prev@example.org>
+References: <first@example.org> <prev@example.org>
+Message-ID: <msg-1@example.org>
+X-LM-Tag: welcome
+X-LM-Tags: one
+X-LM-Tags: two
+
+Body

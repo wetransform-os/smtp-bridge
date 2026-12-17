@@ -1,0 +1,7 @@
+From: alice@example.org
+To: bob@example.com
+Subject: Odd charset
+MIME-Version: 1.0
+Content-Type: text/plain; charset=x-no-such-charset
+
+Body

@@ -1,0 +1,15 @@
+From: alice@example.org
+To: bob@example.com
+Subject: Both
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="alt"
+
+--alt
+Content-Type: text/plain; charset=utf-8
+
+Hello text
+--alt
+Content-Type: text/html; charset=utf-8
+
+<p>Hello html</p>
+--alt--

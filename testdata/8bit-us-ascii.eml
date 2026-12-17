@@ -1,0 +1,8 @@
+From: Alice <alice@example.org>
+To: bob@example.com
+Subject: Hello
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 8bit
+
+Grüße aus Köln

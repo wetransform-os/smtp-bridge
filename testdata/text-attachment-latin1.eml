@@ -1,0 +1,25 @@
+From: alice@example.org
+To: bob@example.com
+Subject: CSV
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="mix"
+
+--mix
+Content-Type: text/plain; charset=utf-8
+
+See attached.
+--mix
+Content-Type: text/csv; charset=iso-8859-1; name="k.csv"
+Content-Disposition: attachment; filename="k.csv"
+Content-Transfer-Encoding: quoted-printable
+
+stadt;gr=FC=DFe
+K=F6ln;ja
+--mix
+Content-Type: text/csv; charset=iso-8859-1
+Content-Disposition: attachment; filename="raw.csv"
+Content-Transfer-Encoding: 8bit
+
+stadt;grüße
+Köln;ja
+--mix--
