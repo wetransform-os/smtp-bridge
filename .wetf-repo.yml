@@ -1,0 +1,6 @@
+---
+# Repository configuration for wetransform managed repositories
+# (applied by wetransform/github-bootstrap)
+presets:
+  - mise
+  - workflows-default

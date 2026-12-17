@@ -1,0 +1,36 @@
+---
+#
+# PLEASE NOTE: Managed workflow - do not change manually
+#
+name: Publish
+
+on:
+  push:
+    branches:
+      - master
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to publish (optional, otherwise uses default branch)'
+        required: false
+        default: ''
+
+concurrency:
+  # only run one publishing at a time to avoid conflicts
+  group: publish-${{ github.ref }}
+
+jobs:
+  publish:
+    # Only on main repository (don't publish on forks)
+    if: github.repository_owner == 'wetransform-os'
+
+    uses: wetransform/gha-workflows/.github/workflows/mise-publish.yml@9b8749509fa0a3ddfbaffa46aa7d73db7a446519 # v4.10.0
+    with:
+      default-branch: master
+    secrets:
+      GH_PAT: ${{ secrets.GH_PAT }}
+      DOCKER_HUB_USERNAME: ${{ secrets.DOCKER_HUB_USERNAME }}
+      DOCKER_HUB_PASSWORD: ${{ secrets.DOCKER_HUB_PASSWORD }}
+      SLACK_NOTIFICATIONS_BOT_TOKEN: ${{ secrets.SLACK_NOTIFICATIONS_BOT_TOKEN }}

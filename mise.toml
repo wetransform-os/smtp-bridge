@@ -1,0 +1,57 @@
+[env]
+IMAGE_NAME = "wetransform/smtp-bridge"
+
+[tools]
+go = "1.27.5"
+golangci-lint = "2.16.0"
+gotestsum = "1.13.0"
+
+[tasks.build]
+description = "Build the binary"
+run = "go build -o dist/smtp-bridge ."
+
+[tasks."build:docker"]
+description = "Build the container image locally"
+run = "docker buildx bake default --load"
+
+[tasks.test]
+description = "Run unit tests"
+run = "gotestsum --junitfile build/test-results/unit.xml -- -race ./..."
+
+[tasks.lint]
+description = "Run linters"
+run = "golangci-lint run"
+
+[tasks.fmt-check]
+description = "Check formatting"
+run = 'test -z "$(gofmt -l .)"'
+
+[tasks.dev]
+description = "Run the bridge locally with plain listener"
+run = "go run ."
+
+[tasks.dev.env]
+SMTP_BRIDGE_LISTEN_SUBMISSION = ""
+SMTP_BRIDGE_LISTEN_PLAIN = ":2525"
+SMTP_BRIDGE_LETTERMINT_API_URL = "http://localhost:8025/v1"
+
+[tasks."dev:stub"]
+description = "Run a stand-in provider API on :8025 for the dev task"
+run = "go run ./internal/devstub"
+
+[tasks."ci:check"]
+description = "CI check"
+depends = ["fmt-check", "lint", "test", "build"]
+
+[tasks."ci:publish"]
+description = "CI publish (the image is built by the workflow via bake)"
+depends = ["test", "build"]
+
+[tasks."ci:verify-release"]
+description = "CI release verification"
+depends = ["fmt-check", "lint", "test", "build"]
+
+[tasks."ci:set-version"]
+description = "Set the version (comes from the release tag)"
+usage = 'flag "--version <version>"'
+run = 'echo "version comes from the release tag: ${usage_version}"'

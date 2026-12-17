@@ -1,0 +1,18 @@
+---
+#
+# PLEASE NOTE: Managed workflow - do not change manually
+#
+name: Check
+
+on:
+  pull_request:
+    branches:
+      - master
+
+jobs:
+  check:
+    uses: wetransform/gha-workflows/.github/workflows/mise-check.yml@9b8749509fa0a3ddfbaffa46aa7d73db7a446519 # v4.10.0
+    secrets:
+      GH_PAT: ${{ secrets.GH_PAT }}
+      DOCKER_HUB_USERNAME: ${{ secrets.DOCKER_HUB_USERNAME }}
+      DOCKER_HUB_PASSWORD: ${{ secrets.DOCKER_HUB_PASSWORD }}
