@@ -1,0 +1,4 @@
+---
+test:
+  report-paths:
+    - build/test-results/*.xml

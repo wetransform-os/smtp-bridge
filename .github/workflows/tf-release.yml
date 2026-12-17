@@ -1,0 +1,29 @@
+---
+#
+# PLEASE NOTE: Managed workflow - do not change manually
+#
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      dryRun:
+        type: boolean
+        description: "Dry-Run"
+        default: false
+
+concurrency:
+  # only run one release at a time to avoid conflicts
+  group: release-${{ github.ref }}
+
+jobs:
+  release:
+    # Only on main repository (don't release on forks)
+    if: github.repository_owner == 'wetransform-os'
+
+    uses: wetransform/gha-workflows/.github/workflows/mise-release.yml@9b8749509fa0a3ddfbaffa46aa7d73db7a446519 # v4.10.0
+    with:
+      dry-run: ${{ inputs.dryRun }}
+    secrets:
+      WE_RELEASE_GITHUB_APP_ID: ${{ secrets.WE_RELEASE_GITHUB_APP_ID }}
+      WE_RELEASE_GITHUB_PRIVATE_KEY: ${{ secrets.WE_RELEASE_GITHUB_PRIVATE_KEY }}
