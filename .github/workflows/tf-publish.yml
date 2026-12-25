@@ -30,7 +30,7 @@ jobs:
     with:
       default-branch: master
     secrets:
-      GH_PAT: ${{ secrets.GH_PAT }}
       DOCKER_HUB_USERNAME: ${{ secrets.DOCKER_HUB_USERNAME }}
       DOCKER_HUB_PASSWORD: ${{ secrets.DOCKER_HUB_PASSWORD }}
+      GH_PAT: ${{ secrets.GH_PAT }}
       SLACK_NOTIFICATIONS_BOT_TOKEN: ${{ secrets.SLACK_NOTIFICATIONS_BOT_TOKEN }}
